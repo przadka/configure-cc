@@ -44,7 +44,7 @@ memory/
 
 ## Tips
 
-- Keep CLAUDE.md under 200 lines — split into `.claude/rules/` when it grows
+- Keep CLAUDE.md under 200 lines — when it grows, move file-specific rules into `.claude/rules/` with `paths:` frontmatter (rules without `paths:` load in full at launch)
 - Auto memory is machine-local, not shared across computers
 - After `/compact`, CLAUDE.md reloads from disk but conversation-only instructions are lost
 - If Claude isn't following a rule, check `/memory` to verify the file is loaded

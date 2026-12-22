@@ -47,7 +47,7 @@ Work through each check. Report each finding as Good, Suggestion, or Problem.
 
 ### 1. CLAUDE.md Health
 - Does `~/.claude/CLAUDE.md` exist? If not, that is a Problem
-- Is it under 200 lines? Over 200 is a Suggestion: split into `.claude/rules/`
+- Is it under 200 lines? Over 200 is a Suggestion: move rules that matter only for some files into `~/.claude/rules/` with `paths:` frontmatter. A rule file without `paths:` loads in full at launch, so moving text there saves no context
 - Does it contain project-specific commands that belong in a project CLAUDE.md? That is a Suggestion
 - Any stale references (tools not installed, paths that don't exist)? Those are Problems
 - `@import` does not reduce context: an import expands in full at launch. An import of material only some work needs is a Suggestion: give its path and say when to read it

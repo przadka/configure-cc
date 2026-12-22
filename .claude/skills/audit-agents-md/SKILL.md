@@ -112,10 +112,11 @@ Check:
   suggest per-directory files or a root-as-router
   (root file explicitly points: "For X, read `packages/x/AGENTS.md`") [practitioner]
 - **Nested coverage parity**: a nested `CLAUDE.md` with no `AGENTS.md` sibling is invisible to Codex/Jules-class agents,
-  and vice versa → suggestion if the repo targets multiple tools
+  and by default a nested `AGENTS.md` is invisible to Claude Code when a `CLAUDE.md` exists at or above the working directory
+  → suggestion if the repo targets multiple tools
 - **Rules that must survive long sessions belong at root**:
-  Claude Code re-injects only the project-root CLAUDE.md after `/compact`;
-  nested files are not re-read ([memory docs](https://code.claude.com/docs/en/memory)) [official]
+  Claude Code re-injects the project-root CLAUDE.md right after `/compact`;
+  nested files and path-scoped rules return only when Claude next works with a matching file ([memory docs](https://code.claude.com/docs/en/memory)) [official]
 - If `docs/` exists, check the root file links to it — orphaned docs are invisible to agents
 - If `@import` is used, verify imported files exist (paths relative to the importing file).
   Note: `@import` does NOT reduce context — imports are expanded at launch
@@ -239,15 +240,18 @@ Flag as suggestions if the file reads like human documentation:
 
 ## Phase 4 — Cross-tool Compatibility
 
-Tools read different files. As of mid-2026 [official]:
+Tools read different files [official]:
 
-- **Claude Code reads CLAUDE.md only** — it does not read AGENTS.md.
+- **Claude Code reads CLAUDE.md, or AGENTS.md when there is no CLAUDE.md or CLAUDE.local.md in the working directory or above it** (v2.1.277+).
+  When both exist, it reads only CLAUDE.md unless CLAUDE.md imports AGENTS.md
+  or the **Project instructions** setting loads both ([memory docs](https://code.claude.com/docs/en/memory)).
   Codex and Jules read AGENTS.md.
   Gemini CLI reads GEMINI.md.
   Cursor reads `.cursor/rules/*.mdc` and ignores plain `.md`.
   Copilot reads `.github/copilot-instructions.md`.
-- If the repo has only AGENTS.md and the team uses Claude Code
-  (or only CLAUDE.md alongside Codex-class tools) → suggest a bridge
+- If the repo has only CLAUDE.md and the team also uses Codex-class tools → suggest a bridge.
+  A repo with only AGENTS.md needs one for Claude Code only where sessions run a version older than v2.1.277
+  or have the built-in AGENTS.md support turned off
 
 Bridge audit:
 
