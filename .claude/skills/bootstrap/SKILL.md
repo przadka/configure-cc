@@ -81,7 +81,7 @@ This is the user's global brain. It should contain:
 [commit style, PR workflow, naming conventions they follow across projects]
 ```
 
-Target: 15-25 lines, all signal. This applies to EVERY project, so keep it general — no project-specific commands.
+This loads in every project, so include only lines that would change Claude's behavior in most of them, and no project-specific commands.
 
 **If `~/.claude/CLAUDE.md` already exists** → read it, then present suggested additions/changes as a diff. Never overwrite.
 

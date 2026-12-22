@@ -316,5 +316,5 @@ Codex budget check (monorepos):
 - Be specific — cite line numbers, section names, exact content
 - Carry the evidence tag on contestable findings; do not present [practitioner] advice as fact
 - Only report what you actually found — no generic advice
-- "Good" section must exist — always acknowledge what's working
+- Under "Good", list only what a later edit should leave alone, and say why; write "none" if nothing qualifies
 - Keep the report under 80 lines — this is a summary, not a rewrite
