@@ -6,7 +6,7 @@ effort: high
 allowed-tools: Read Glob Grep Bash(ls *) Bash(find *) Bash(which *) Bash(cat *) Bash(uname *) Bash(echo *) Bash(mkdir *) Write Edit
 ---
 
-Set up the user's global Claude Code environment. ultrathink about what matters.
+Set up the user's global Claude Code environment.
 
 All generated config goes to **global paths** (`~/.claude/`), not the current project.
 

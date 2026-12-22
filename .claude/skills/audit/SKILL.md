@@ -6,7 +6,7 @@ effort: high
 allowed-tools: Read Glob Grep Bash(ls *) Bash(find *) Bash(which *) Bash(cat *) Bash(wc *) Bash(claude *) Bash(uname *) Bash(echo *) Bash(head *) Bash(command *) Bash(readlink *)
 ---
 
-Audit the user's global Claude Code configuration. ultrathink about what you find.
+Audit the user's global Claude Code configuration.
 
 **This is read-only. Do NOT create, edit, or delete any files.**
 

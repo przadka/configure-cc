@@ -8,7 +8,7 @@ allowed-tools: Read Glob Grep Bash(ls *) Bash(find *) Bash(cat *) Bash(wc *) Bas
 
 Audit the CLAUDE.md or AGENTS.md in the **target project directory** —
 the argument if one is given (a directory path; a `file://` URL is accepted),
-otherwise the current project directory. ultrathink about what you find.
+otherwise the current project directory.
 
 When the target is not the session cwd, run every check against the target:
 use absolute paths with Read/Grep/Glob and `test`/`ls`/`cat`;
