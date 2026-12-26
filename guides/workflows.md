@@ -77,9 +77,10 @@ budget                  // token target, to scale depth dynamically
 
 ## Authoring a saved workflow
 
-Parse `args` when it arrives as a JSON string, then validate the inputs before starting agents.
-If a required target is missing or malformed, stop with an error instead of falling back to the current directory.
-To check argument handling, first use a workflow that returns `typeof args` without spawning any agents.
+When you pass JSON to a saved workflow, `args` arrives as a string, not a parsed object.
+An object-only check can silently fall back to defaults and run against the wrong target.
+Parse the string and validate inputs before starting agents. Stop with an error if a required target is missing or malformed.
+To check argument handling on your install, use a workflow that returns `typeof args` without spawning any agents.
 
 Measure elapsed time separately from token use.
 A reviewer that uses few tokens can still delay every stage waiting at a barrier.

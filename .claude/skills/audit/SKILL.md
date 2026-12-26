@@ -38,6 +38,8 @@ Use your tools to read these paths (they may not all exist — that's expected):
 4. `~/.claude/skills/` — find all SKILL.md files
 5. `~/.claude.json` — MCP server config
 6. `~/.claude/projects/` — find MEMORY.md files (up to 10)
+7. Managed settings — check hook declarations in `/etc/claude-code/managed-settings.json` on Linux.
+   Use the [settings reference](https://code.claude.com/docs/en/settings) to locate any other managed policy sources for this installation.
 
 ---
 
@@ -55,6 +57,9 @@ Work through each check. Report each finding as Good, Suggestion, or Problem.
 
 ### 2. Settings & Hooks
 - Does `~/.claude/settings.json` exist?
+- For this checklist and CLI tool safety, check the applicable managed and user settings before flagging a hook as missing.
+  A hook supplied by managed policy is not drift in the user file; don't recommend duplicating it there.
+  If a relevant layer can't be inspected, report the check as incomplete, not the hook as missing.
 - Check for safety hooks. Flag if missing:
   - `rm -rf` blocking, a Suggestion if absent
   - `git push --force` blocking, a Suggestion if absent
