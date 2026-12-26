@@ -1,5 +1,7 @@
 # Claude Code Configuration Agent
 
+@AGENTS.md
+
 Set up, diagnose, and optimize the user's global Claude Code environment. All config lives in `~/.claude/` — this agent is a meta-tool that configures Claude Code itself.
 
 ## Scope

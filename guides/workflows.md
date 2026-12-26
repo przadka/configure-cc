@@ -41,8 +41,10 @@ ultracode: audit every endpoint under src/routes/ for missing auth checks
 - **`/effort ultracode`** — xhigh effort + auto-orchestration for *every* substantive task that session. Expensive; drop to `/effort high` for routine work.
 - **`/deep-research <question>`** — bundled workflow: fan out searches, cross-check sources, vote per claim, cited report. Needs the WebSearch tool.
 
-Saved workflows live in `.claude/workflows/` (project, shared via repo) or `~/.claude/workflows/`
-(personal). They run as `/<name>` and take input via `args`.
+Saved workflows live in `.claude/workflows/` (project, shared via repo) or `~/.claude/workflows/` (personal).
+They run as `/<name>` and take input via `args`.
+Before writing a new workflow, check both directories for a saved script that already fits the task.
+Before removing a rarely used script, check whether recent ad hoc runs repeat what it does.
 
 ## The patterns (the actual leverage)
 
@@ -66,12 +68,23 @@ agent(prompt, { schema, label, phase, model, isolation: 'worktree' })  // spawn 
 parallel(thunks)        // fan-out BARRIER — waits for all; use only when a stage needs every prior result
 pipeline(items, s1, s2) // DEFAULT — each item flows through stages independently, no barrier
 phase(title)            // group progress; log(msg) emits a narrator line
-args                    // JSON passed at launch (a global; undefined if omitted)
+args                    // input passed at launch (a global; undefined if omitted)
 budget                  // token target, to scale depth dynamically
 ```
 
 - `schema` (JSON Schema) forces validated structured output and retries on mismatch — far more reliable than asking for JSON in prose.
 - `isolation: 'worktree'` gives an agent its own git worktree. Use only when agents mutate files in parallel and would conflict — it's expensive.
+
+## Authoring a saved workflow
+
+Parse `args` when it arrives as a JSON string, then validate the inputs before starting agents.
+If a required target is missing or malformed, stop with an error instead of falling back to the current directory.
+To check argument handling, first use a workflow that returns `typeof args` without spawning any agents.
+
+Measure elapsed time separately from token use.
+A reviewer that uses few tokens can still delay every stage waiting at a barrier.
+If verification is limited to selected severities, distinguish findings skipped by policy from findings whose verifier failed.
+Only the latter are gaps in the planned verification.
 
 ## Managing a run
 
@@ -90,7 +103,6 @@ Each run's script is written under `~/.claude/projects/<session>/` — read it, 
 - **Quarantine untrusted content** — agents reading public/untrusted input should be barred from privileged actions; separate acting-agents do the writes. A security primitive worth designing in.
 - **No filesystem/shell from the script itself** — only spawned agents read, write, and run commands. The script just coordinates.
 - **`Date.now()`, `Math.random()`, argless `new Date()` throw** inside a workflow — the runtime journals execution for resumption, so non-determinism would break caching.
-- **A saved workflow's `args` arrives as a JSON *string*, not an object** — parse it defensively (`JSON.parse`) at the top. A bare `typeof args === 'object'` check silently falls through to defaults, so the script runs against the wrong target instead of erroring.
 - **Resume is session-bound** — exiting Claude Code restarts the workflow fresh next session.
 
 Limits: up to 16 concurrent agents (fewer on low-core machines), 1,000 agents total per run.
