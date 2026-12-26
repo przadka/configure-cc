@@ -68,7 +68,7 @@ agent(prompt, { schema, label, phase, model, isolation: 'worktree' })  // spawn 
 parallel(thunks)        // fan-out BARRIER — waits for all; use only when a stage needs every prior result
 pipeline(items, s1, s2) // DEFAULT — each item flows through stages independently, no barrier
 phase(title)            // group progress; log(msg) emits a narrator line
-args                    // input passed at launch (a global; undefined if omitted)
+args                    // JSON passed at launch (a global; undefined if omitted); string, see Caveats
 budget                  // token target, to scale depth dynamically
 ```
 
@@ -77,9 +77,7 @@ budget                  // token target, to scale depth dynamically
 
 ## Authoring a saved workflow
 
-When you pass JSON to a saved workflow, `args` arrives as a string, not a parsed object.
-An object-only check can silently fall back to defaults and run against the wrong target.
-Parse the string and validate inputs before starting agents. Stop with an error if a required target is missing or malformed.
+If `args` is supplied, parse the string first (see [Caveats](#caveats)). Validate inputs before starting agents. Stop with an error if a required target is missing or malformed.
 To check argument handling on your install, use a workflow that returns `typeof args` without spawning any agents.
 
 Measure elapsed time separately from token use.
@@ -104,6 +102,7 @@ Each run's script is written under `~/.claude/projects/<session>/` — read it, 
 - **Quarantine untrusted content** — agents reading public/untrusted input should be barred from privileged actions; separate acting-agents do the writes. A security primitive worth designing in.
 - **No filesystem/shell from the script itself** — only spawned agents read, write, and run commands. The script just coordinates.
 - **`Date.now()`, `Math.random()`, argless `new Date()` throw** inside a workflow — the runtime journals execution for resumption, so non-determinism would break caching.
+- **A saved workflow's `args` arrives as a JSON *string*, not an object** — parse it defensively (`JSON.parse`) at the top. A bare `typeof args === 'object'` check silently falls through to defaults, so the script runs against the wrong target instead of erroring.
 - **Resume is session-bound** — exiting Claude Code restarts the workflow fresh next session.
 
 Limits: up to 16 concurrent agents (fewer on low-core machines), 1,000 agents total per run.
