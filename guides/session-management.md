@@ -57,3 +57,23 @@ claude --continue
 # Resume a specific session by ID
 claude --resume <session-id>
 ```
+
+## Inspecting a transcript
+
+The [status line input](statusline.md#available-json-fields) reports the transcript path in `transcript_path`.
+To inspect a saved transcript, parse it locally as JSON Lines, one record at a time.
+Start with record types before choosing what to extract:
+
+```bash
+jq -r '.type // "(no type)"' transcript.jsonl
+```
+
+Inspect the shape of `message.content` before extracting text or tool arguments.
+Read candidate user records before quoting them; don't assume every record labeled `user` is a line the user typed.
+Before sharing an extract, review the text and tool arguments for private data and credentials.
+
+## Terminal clicks
+
+If a link renders in WezTerm but a plain click does nothing, try Shift-click.
+When the app is tracking the mouse, the terminal can forward clicks to the app instead of opening the link.
+If Shift-click does not help, check WezTerm's `bypass_mouse_reporting_modifiers` setting.

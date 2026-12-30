@@ -80,6 +80,11 @@ chmod +x ~/.claude/statusline.sh
 **May be absent:** `session_name`, `vim`, `agent`, `worktree`, `rate_limits`
 **May be null:** `context_window.current_usage` (before first API call), `used_percentage` (early in session)
 
+### Rate limits
+
+Read usage from `rate_limits` on stdin instead of polling a separate endpoint on each render.
+Omit a quota indicator when its percentage is missing or null; missing data does not mean zero usage.
+
 ## Inline command (no script file)
 
 ```json
@@ -146,8 +151,8 @@ Or delete `statusLine` from settings.json.
 ## Troubleshooting
 
 - **Not appearing:** Check `chmod +x`, verify stdout output, check `disableAllHooks` isn't `true`
-- **Shows `--`:** Fields are null before first API response — use fallbacks like `// 0` in jq
-- **Links not clickable:** Terminal must support OSC 8 (not Terminal.app)
+- **Shows `--`:** Fields are null before first API response — use a fallback such as `// 0` in jq for context usage; leave quotas out (see [Rate limits](#rate-limits))
+- **Links not clickable:** Terminal must support OSC 8 (not Terminal.app). If the link renders but clicks do nothing, see [Terminal clicks](session-management.md#terminal-clicks).
 - **Workspace trust:** Must accept trust dialog — restart CC if you see "statusline skipped"
 - **Debug:** Run `claude --debug` to see exit code and stderr from first invocation
 

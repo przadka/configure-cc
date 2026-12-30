@@ -41,8 +41,10 @@ ultracode: audit every endpoint under src/routes/ for missing auth checks
 - **`/effort ultracode`** — xhigh effort + auto-orchestration for *every* substantive task that session. Expensive; drop to `/effort high` for routine work.
 - **`/deep-research <question>`** — bundled workflow: fan out searches, cross-check sources, vote per claim, cited report. Needs the WebSearch tool.
 
-Saved workflows live in `.claude/workflows/` (project, shared via repo) or `~/.claude/workflows/`
-(personal). They run as `/<name>` and take input via `args`.
+Saved workflows live in `.claude/workflows/` (project, shared via repo) or `~/.claude/workflows/` (personal).
+They run as `/<name>` and take input via `args`.
+Before writing a new workflow, check both directories for a saved script that already fits the task.
+Before removing a rarely used script, check whether recent ad hoc runs repeat what it does.
 
 ## The patterns (the actual leverage)
 
@@ -66,12 +68,22 @@ agent(prompt, { schema, label, phase, model, isolation: 'worktree' })  // spawn 
 parallel(thunks)        // fan-out BARRIER — waits for all; use only when a stage needs every prior result
 pipeline(items, s1, s2) // DEFAULT — each item flows through stages independently, no barrier
 phase(title)            // group progress; log(msg) emits a narrator line
-args                    // JSON passed at launch (a global; undefined if omitted)
+args                    // JSON passed at launch (a global; undefined if omitted); string, see Caveats
 budget                  // token target, to scale depth dynamically
 ```
 
 - `schema` (JSON Schema) forces validated structured output and retries on mismatch — far more reliable than asking for JSON in prose.
 - `isolation: 'worktree'` gives an agent its own git worktree. Use only when agents mutate files in parallel and would conflict — it's expensive.
+
+## Authoring a saved workflow
+
+If `args` is supplied, parse the string first (see [Caveats](#caveats)). Validate inputs before starting agents. Stop with an error if a required target is missing or malformed.
+To check argument handling on your install, use a workflow that returns `typeof args` without spawning any agents.
+
+Measure elapsed time separately from token use.
+A reviewer that uses few tokens can still delay every stage waiting at a barrier.
+If verification is limited to selected severities, distinguish findings skipped by policy from findings whose verifier failed.
+Only the latter are gaps in the planned verification.
 
 ## Managing a run
 

@@ -160,6 +160,8 @@ Scan for these and flag as suggestions:
 - Behavioral constraints (testing discipline, git etiquette, boundaries).
   Agents comply well with explicit instructions ([arXiv:2602.11988](https://arxiv.org/abs/2602.11988)) [measured];
   these rules are load-bearing even when they read like boilerplate.
+  Keep rules that require tests of public behavior, reject one test per function, or rule out trivial tests.
+  Recommend removing them only if they are redundant or the failure they prevent can no longer occur.
 - Deliberately repeated safety rules with an inline reason for the repetition.
 
 Apply Anthropic's cut heuristic to everything else:
