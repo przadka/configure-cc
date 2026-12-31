@@ -44,7 +44,7 @@ memory/
 
 ## Tips
 
-- Keep CLAUDE.md under 200 lines — split into `.claude/rules/` when it grows
+- Anthropic's target is under 200 lines per CLAUDE.md. Move instructions for one part of the code into path-scoped `.claude/rules/`. It is a target, not a measured limit: `/audit-agents-md` flags length alone only above 500
 - Auto memory is machine-local, not shared across computers
 - After `/compact`, CLAUDE.md reloads from disk but conversation-only instructions are lost
 - If Claude isn't following a rule, check `/memory` to verify the file is loaded

@@ -71,7 +71,8 @@ configure-cc/
 | CLAUDE.md | `./CLAUDE.md` or `~/.claude/CLAUDE.md` | Persistent instructions for Claude |
 | Rules | `.claude/rules/*.md` | Modular, optionally path-scoped instructions |
 | Skills | `.claude/skills/<name>/SKILL.md` | Reusable prompt workflows (`/skill-name`) |
-| Settings | `.claude/settings.json` | Hooks, permissions, tool config |
+| Agents | `.claude/agents/*.md` | Sub-agent definitions (when to use, tools, prompt) |
+| Settings | `.claude/settings.json` | Hooks, permissions, tool config, attribution |
 | MCP servers | `~/.claude.json` or `.mcp.json` | External tool integrations |
 | Auto memory | `~/.claude/projects/<project>/memory/` | Claude's self-written notes |
 
@@ -99,6 +100,8 @@ Some features in these guides need a recent Claude Code build. Canonical list (c
 | Dynamic workflows | v2.1.154+ |
 | `ultracode` keyword (was `workflow`) | v2.1.160+ |
 | Cross-session messaging (`/list-agents`, macOS/Linux only) | v2.1.224+ |
+| `attribution: false` | v2.1.281+ |
+| Hook `onFailure: "block"` | v2.1.295+ |
 
 Check yours with `claude --version`.
 

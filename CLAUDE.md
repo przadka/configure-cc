@@ -31,7 +31,8 @@ Professional but relaxed. Be direct, skip formalities, don't over-explain. When 
 - **CLAUDE.md** — persistent instructions, `@import` syntax, hierarchy (managed → project → user → local)
 - **`.claude/rules/`** — modular, path-scoped instruction files
 - **`.claude/skills/`** — reusable prompt workflows invoked via `/skill-name`
-- **`.claude/settings.json`** — hooks, permissions, tool configuration
+- **`.claude/agents/`** — sub-agent definitions: when to use each, its tools and its prompt
+- **`.claude/settings.json`** — hooks, permissions, tool configuration, commit and PR attribution
 - **Status line** — customizable bar showing context %, cost, git info via shell script
 - **MCP servers** — external tool integrations via Model Context Protocol
 - **Auto memory** — `~/.claude/projects/<project>/memory/MEMORY.md`
@@ -41,7 +42,7 @@ Professional but relaxed. Be direct, skip formalities, don't over-explain. When 
 **Default starting point:** `/bootstrap` for new setups, `/audit` for existing ones.
 
 For manual control:
-1. Read existing global config: `~/.claude/CLAUDE.md`, `~/.claude/settings.json`, `~/.claude/rules/`, `~/.claude/skills/`
+1. Read existing global config: `~/.claude/CLAUDE.md`, `~/.claude/settings.json`, `~/.claude/rules/`, `~/.claude/skills/`, `~/.claude/agents/`
 2. Check MCP servers: `~/.claude.json` or `claude mcp list`
 3. Generate config incrementally — CLAUDE.md first, then rules, skills, hooks
 4. Scan for installed CLI tools (`gh`, `docker`) and recommend safety hooks

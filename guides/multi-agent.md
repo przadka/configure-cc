@@ -129,13 +129,18 @@ They can now talk to each other, see [cross-session messaging](#cross-session-me
 
 ## Level 2: Sub-agents
 
-Claude Code spawns sub-agents automatically (Task tool) or you can ask for it:
+Claude Code spawns sub-agents automatically (Agent tool) or you can ask for it:
 
 ```
 please summarize the quality of code. you can use subagents for that
 ```
 
 Sub-agents get their own context window — they don't pollute your main session.
+
+Define your own in `~/.claude/agents/<name>.md` (all projects) or `.claude/agents/<name>.md` (this project), with `name` and `description` in the frontmatter and the system prompt below it:
+
+- `description`: say when to use the agent, not only what it does. Claude delegates by it.
+- `tools`: leave it out and the agent inherits every tool available to sub-agents. An agent with `Bash` can still change files, so a read-only agent needs a list without `Bash`, `Write` and `Edit`, or a hook that checks its commands.
 
 **Use case:** Parallel research, code analysis, review with multiple focuses.
 

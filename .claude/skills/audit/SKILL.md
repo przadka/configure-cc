@@ -36,9 +36,10 @@ Use your tools to read these paths (they may not all exist — that's expected):
 2. `~/.claude/settings.json` — hooks and permissions
 3. `~/.claude/rules/` — list rule files
 4. `~/.claude/skills/` — find all SKILL.md files
-5. `~/.claude.json` — MCP server config
-6. `~/.claude/projects/` — find MEMORY.md files (up to 10)
-7. Managed settings — check hook declarations in `/etc/claude-code/managed-settings.json` on Linux.
+5. `~/.claude/agents/` — find all agent files, subfolders included
+6. `~/.claude.json` — MCP server config
+7. `~/.claude/projects/` — find MEMORY.md files (up to 10)
+8. Managed settings — check hook declarations in `/etc/claude-code/managed-settings.json` on Linux.
    Use the [settings reference](https://code.claude.com/docs/en/settings) to locate any other managed policy sources for this installation.
 
 ---
@@ -49,7 +50,7 @@ Work through each check. Report each finding as Good, Suggestion, or Problem.
 
 ### 1. CLAUDE.md Health
 - Does `~/.claude/CLAUDE.md` exist? If not, that is a Problem
-- Is it under 200 lines? Over 200 is a Suggestion: split into `.claude/rules/`
+- Is it under 200 lines, Anthropic's target? Over 200 is a Suggestion: move what only some files need into path-scoped `.claude/rules/`
 - Does it contain project-specific commands that belong in a project CLAUDE.md? That is a Suggestion
 - Any stale references (tools not installed, paths that don't exist)? Those are Problems
 - `@import` does not reduce context: an import expands in full at launch. An import of material only some work needs is a Suggestion: give its path and say when to read it
@@ -64,6 +65,9 @@ Work through each check. Report each finding as Good, Suggestion, or Problem.
   - `rm -rf` blocking, a Suggestion if absent
   - `git push --force` blocking, a Suggestion if absent
   - `git add .` / `git add -A` blocking, a Suggestion if absent
+- A PreToolUse hook that blocks by printing top-level `decision` and `reason` is a Suggestion: those fields are deprecated for this event, use `hookSpecificOutput.permissionDecision: "deny"`
+- A blocking hook without `"onFailure": "block"` (v2.1.295+) is a Suggestion: if it crashes or times out, the call goes through
+- If the user wants no attribution on commits and PRs, `attribution` must be `false` (v2.1.281+). Empty `commit` and `pr` strings alone keep the claude.ai session link that cloud and Remote Control sessions add; that needs `sessionUrl: false`
 - Cross-session messaging, on CC v2.1.224+ and macOS or Linux only. Check `crossSessionInbound`:
   - Unset is a sound default for interactive use, the behavior is derived from permission mode. Report as Good, do not suggest adding the key for its own sake
   - Any unattended `claude -p` worker needs `accept` in its own `--settings`. Without it a held message never arrives, because `-p` cannot show the approval dialog and nothing reports the drop. A Suggestion where such workers exist
@@ -98,11 +102,17 @@ Measure against Anthropic's [skill authoring best practices](https://platform.cl
 - With more than about 20 skills, suggest `/skill-doctor` (v2.1.252+) for each skill's context cost and usage
 - For a skill that may not earn its place, suggest comparing runs with and without it, with `claude plugin eval` for a plugin. Scores that match mean the skill only costs tokens
 
-### 6. Rules
+### 6. Agents
+- List global agents with their descriptions
+- Run `claude plugin validate ~/.claude/agents`: a file whose frontmatter doesn't parse is a Problem. It skips symlinked files; report those as not checked
+- A description that says what the agent does but not when to use it is a Suggestion: Claude delegates by the description
+- An agent described as read-only that has `Bash`, `Write` or `Edit`, listed or inherited because `tools` is missing, is a Problem unless a hook or deny rule enforces the claim
+
+### 7. Rules
 - List global rules
 - Flag overlapping or contradictory rules
 
-### 7. Memory Health
+### 8. Memory Health
 - Count project memory directories
 - Flag any MEMORY.md over 200 lines or 25KB (truncation risk — whichever comes first)
 
