@@ -100,6 +100,7 @@ Write them to Anthropic's [skill authoring best practices](https://platform.clau
 
 Recommend hooks that make sense globally:
 
+- Check `jq` first (the example hooks need it; without it they block every Bash call)
 - Block `git add .` / `git add -A` (prefer explicit staging)
 - Block `rm -rf` without confirmation
 - Pre-commit lint check (if a universal linter is installed)

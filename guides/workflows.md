@@ -22,7 +22,7 @@ That separation is what kills the failure modes of long single-context runs:
 | Primitive | Who holds the plan | Scale | Reach for it when |
 |-----------|--------------------|-------|-------------------|
 | **Skills** | Instructions Claude follows | — | Reusable prompt you invoke as `/name` |
-| **Subagents** (Task) | Claude, turn by turn | a few/turn | Delegate a handful of parallel tasks |
+| **Subagents** (Agent) | Claude, turn by turn | a few/turn | Delegate a handful of parallel tasks |
 | **Agent teams** | A lead supervises peers | handful | Long-running peer sessions, shared task list |
 | **Workflows** | A script the runtime runs | dozens–hundreds | Codified orchestration, kept out of context |
 
