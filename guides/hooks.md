@@ -68,7 +68,7 @@ So a guard that crashes lets everything through. Set `"onFailure": "block"` on i
   "matcher": "Bash",
   "hooks": [{
     "type": "command",
-    "command": "jq --arg re '(^|[;&|\\n]\\s*)git add\\s+(\\./?|-A|--all)(\\s|[;&|]|$)' --arg why 'Use explicit file paths with git add. Never use git add . or git add -A.' 'select(.tool_input.command // \"\" | test($re)) | {hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"deny\", permissionDecisionReason: $why}}'",
+    "command": "jq --arg re '(^|[;&|\\n])\\s*git add\\s+(\\./?|-A|--all)(\\s|[;&|]|$)' --arg why 'Use explicit file paths with git add. Never use git add . or git add -A.' 'select(.tool_input.command // \"\" | test($re)) | {hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"deny\", permissionDecisionReason: $why}}'",
     "onFailure": "block"
   }]
 }
@@ -80,7 +80,7 @@ So a guard that crashes lets everything through. Set `"onFailure": "block"` on i
   "matcher": "Bash",
   "hooks": [{
     "type": "command",
-    "command": "jq --arg re '(^|[;&|\\n]\\s*)git push(?=[^;&|\\n]*\\s(-f|--force)\\b)[^;&|\\n]*[\\s:/](main|master)(\\s|[;&|]|$)' --arg why 'Force push to main/master is blocked. This is a destructive operation.' 'select(.tool_input.command // \"\" | test($re)) | {hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"deny\", permissionDecisionReason: $why}}'",
+    "command": "jq --arg re '(^|[;&|\\n])\\s*git push\\b(?=.*(-f|--force)\\b).*\\b(main|master)\\b' --arg why 'Force push to main/master is blocked. This is a destructive operation.' 'select(.tool_input.command // \"\" | test($re)) | {hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"deny\", permissionDecisionReason: $why}}'",
     "onFailure": "block"
   }]
 }
