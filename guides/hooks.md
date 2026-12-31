@@ -61,6 +61,7 @@ So a guard that crashes lets everything through. Set `"onFailure": "block"` on i
 > These snippets are matcher fragments only. Each must sit inside its event key in `settings.json` — e.g. `{"hooks": {"PreToolUse": [ <fragment> ]}}`. See `examples/hooks/` for complete, paste-ready files.
 >
 > They need `jq`. With `onFailure` set, a machine without it blocks every Bash call. They catch the usual spelling of a command, not every way to write it.
+The push pattern also blocks some harmless commands: a force push to a branch like `main-menu`, or a push line that has `-f` and `main` in another command.
 
 **Block `git add .` and `git add -A`** — force explicit file paths:
 ```json
